@@ -17,9 +17,13 @@ impl MusicFile {
     #[napi(getter, ts_return_type = r#""HQ" | "SQ" | "HiRes""#)]
     pub fn quality(&self) -> &str {
         let is_lossless = match self.file.file_type() {
-            FileType::Flac | FileType::Ape | FileType::Aiff | FileType::Wav | FileType::WavPack => {
-                true
-            }
+            FileType::Flac
+            | FileType::Ape
+            | FileType::Aiff
+            | FileType::Wav
+            | FileType::WavPack
+            | FileType::Dsf
+            | FileType::Dff => true,
             FileType::Mp4 => self.bit_depth().is_some(),
             _ => false,
         };

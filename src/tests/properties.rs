@@ -174,12 +174,24 @@ fn test_path_bitrate_uses_file_size_at_load_time() {
 
 #[test]
 fn test_quality_other_lossless_formats() {
-    for file_type in [FileType::Ape, FileType::Aiff, FileType::WavPack] {
+    for file_type in [
+        FileType::Ape,
+        FileType::Aiff,
+        FileType::WavPack,
+        FileType::Dsf,
+        FileType::Dff,
+    ] {
         let sq = music_file_with_format(file_type, Some(44_100), Some(16));
         assert_eq!(sq.quality(), "SQ", "{file_type:?}");
 
         let hi_res = music_file_with_format(file_type, Some(44_100), Some(24));
         assert_eq!(hi_res.quality(), "HiRes", "{file_type:?}");
+    }
+
+    // DSD64: 1-bit / 2.8224 MHz
+    for file_type in [FileType::Dsf, FileType::Dff] {
+        let dsd = music_file_with_format(file_type, Some(2_822_400), Some(1));
+        assert_eq!(dsd.quality(), "HiRes", "{file_type:?}");
     }
 }
 

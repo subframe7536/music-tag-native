@@ -11,8 +11,11 @@ pub(crate) fn tag_type_name(tag_type: TagType) -> Option<&'static str> {
     match tag_type {
         TagType::AiffText => Some("AIFF"),
         TagType::Ape => Some("APE"),
+        TagType::DffText => Some("DFF"),
         TagType::Id3v1 => Some("ID3V1"),
         TagType::Id3v2 => Some("ID3V2"),
+        TagType::Lyrics3 => Some("LYRICS3"),
+        TagType::Lyrics3v2 => Some("LYRICS3V2"),
         TagType::Mp4Ilst => Some("ILST"),
         TagType::RiffInfo => Some("RIFF"),
         TagType::VorbisComments => Some("VORBIS"),

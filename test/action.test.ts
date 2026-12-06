@@ -18,11 +18,11 @@ import { join } from 'node:path'
 
 import { describe, it, expect } from 'vitest'
 
-import { MusicFile } from '../index.js'
+import { __napiBindingTarget, MusicFile } from '../index.js'
 
 import { base } from './const.ts'
 
-const isWasi = process.env.NAPI_RS_FORCE_WASI === '1'
+const isWasi = __napiBindingTarget !== 'native'
 
 /** Whether a read-only file really rejects writes (not the case for root) */
 function readOnlyIsEnforced(path: string): boolean {

@@ -117,6 +117,9 @@ jobs:
             build: pnpm build --target aarch64-pc-windows-msvc
           - host: ubuntu-latest
             target: wasm32-wasip1-threads
+            # Rust 1.100+ bundles wasi-sdk 34 (3-arg futex ABI) and auto-links
+            # crt1-reactor.o, which is incompatible with emnapi v1 / napi-build 2.3.2.
+            toolchain: '1.99.0'
             build: pnpm build --target wasm32-wasip1-threads
     name: stable - ${{ matrix.settings.target }} - node@22
     needs:
@@ -136,7 +139,7 @@ jobs:
       - name: Install
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: stable
+          toolchain: ${{ matrix.settings.toolchain || 'stable' }}
           targets: ${{ matrix.settings.target }}
       - name: Cache cargo
         uses: actions/cache@v4

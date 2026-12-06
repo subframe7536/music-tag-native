@@ -57,7 +57,11 @@ fn test_lofty_026_tag_types() {
         (FileType::Mpeg, TagType::Lyrics3v2, "LYRICS3V2"),
     ] {
         let file = MusicFile::new_for_test(
-            LoftyTaggedFile::new(file_type, FileProperties::default(), vec![Tag::new(tag_type)]),
+            LoftyTaggedFile::new(
+                file_type,
+                FileProperties::default(),
+                vec![Tag::new(tag_type)],
+            ),
             MusicFileInner::Buffer { source_len: 0 },
         );
         assert_eq!(file.tag_type().as_deref(), Some(expected), "{tag_type:?}");

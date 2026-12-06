@@ -40,3 +40,26 @@ fn test_wav_has_riff_or_id3_tag() {
         "unexpected tag type: {tag_type}"
     );
 }
+
+#[test]
+fn test_lofty_026_tag_types() {
+    use lofty::{
+        file::{FileType, TaggedFile as LoftyTaggedFile},
+        properties::FileProperties,
+        tag::{Tag, TagType},
+    };
+
+    use crate::music_file::{MusicFile, MusicFileInner};
+
+    for (file_type, tag_type, expected) in [
+        (FileType::Dff, TagType::DffText, "DFF"),
+        (FileType::Mpeg, TagType::Lyrics3, "LYRICS3"),
+        (FileType::Mpeg, TagType::Lyrics3v2, "LYRICS3V2"),
+    ] {
+        let file = MusicFile::new_for_test(
+            LoftyTaggedFile::new(file_type, FileProperties::default(), vec![Tag::new(tag_type)]),
+            MusicFileInner::Buffer { source_len: 0 },
+        );
+        assert_eq!(file.tag_type().as_deref(), Some(expected), "{tag_type:?}");
+    }
+}

@@ -116,7 +116,7 @@ export declare class MusicFile {
   /** Audio duration in milliseconds, 0 if not available */
   get duration(): number
   /** File's metadata tag type, or `null` if not recognized or no available tag */
-  get tagType(): "AIFF" | "APE" | "ID3V1" | "ID3V2" | "ILST" | "RIFF" | "VORBIS" | null
+  get tagType(): "AIFF" | "APE" | "DFF" | "ID3V1" | "ID3V2" | "ILST" | "LYRICS3" | "LYRICS3V2" | "RIFF" | "VORBIS" | null
   /** Title, or `null` if not set or no available tag */
   get title(): string | null
   set title(title: string | null)

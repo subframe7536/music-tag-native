@@ -44,7 +44,7 @@ impl MusicFile {
     /// File's metadata tag type, or `null` if not recognized or no available tag
     #[napi(
         getter,
-        ts_return_type = r#""AIFF" | "APE" | "ID3V1" | "ID3V2" | "ILST" | "RIFF" | "VORBIS" | null"#
+        ts_return_type = r#""AIFF" | "APE" | "DFF" | "ID3V1" | "ID3V2" | "ILST" | "LYRICS3" | "LYRICS3V2" | "RIFF" | "VORBIS" | null"#
     )]
     pub fn tag_type(&self) -> Option<String> {
         self.tag(|tag| tag_type_name(tag.tag_type()).map(String::from))
